@@ -28,12 +28,24 @@ Render PostgreSQL gratis tiene 1 GB y vence 30 días después de crearse; luego 
 
 Primero confirma en el panel que DATABASE_URL corresponde a la base PostgreSQL recién creada y vacía. No ejecutes este comando con una URL de otra base.
 
+La cadena Alembic tiene una única rama: `4174111b7cfb` crea 17 tablas y `9a8a37b89d58` agrega `contactos`. El esquema final contiene 18 tablas: `categorias`, `clientes`, `compras`, `contactos`, `detalle_compras`, `detalle_recetas`, `detalle_ventas`, `empleados`, `inventario`, `laboratorios`, `lotes`, `medicamentos`, `movimientos_inventario`, `proveedores`, `recetas`, `roles`, `usuarios` y `ventas`. El catálogo se llama `medicamentos` en el código; no hay una tabla `productos`.
+
+Antes de actualizar, confirma que Alembic muestra un solo `head` y esa cadena:
+
+    flask --app run.py db heads
+    flask --app run.py db history
+
+`db upgrade` aplica todas las revisiones pendientes hasta `9a8a37b89d58`. No uses `db.create_all()` para inicializar producción: `init-db` solo inserta los roles y se ejecuta después de `db upgrade`.
+
 ### Si el Web Service tiene plan de pago y ofrece Shell
 
 Abre la página Shell del Web Service y ejecuta:
 
+    flask --app run.py db heads
+    flask --app run.py db history
     flask --app run.py db upgrade
     flask --app run.py db current
+    flask --app run.py init-db
 
 La revisión actual debe ser 9a8a37b89d58. La primera migración crea el esquema operativo y la segunda agrega contactos. En conjunto crean 18 tablas. No ejecutes db downgrade.
 
@@ -69,6 +81,23 @@ El plan gratuito no ofrece Shell. Desde PowerShell en tu computadora, con el rep
     }
 
 La entrada de contraseña de create-admin es oculta y no se incluye en el comando. En este flujo APP_ENV=development solo evita exigir la SECRET_KEY de producción para el proceso CLI local; DATABASE_URL sigue apuntando a PostgreSQL. No cambies la variable APP_ENV configurada en Render.
+
+Para comprobar las tablas desde la consola SQL de la base PostgreSQL de Render, consulta las 18 tablas esperadas:
+
+    SELECT table_name
+    FROM information_schema.tables
+    WHERE table_schema = 'public'
+      AND table_name IN (
+        'categorias', 'clientes', 'compras', 'contactos', 'detalle_compras',
+        'detalle_recetas', 'detalle_ventas', 'empleados', 'inventario',
+        'laboratorios', 'lotes', 'medicamentos', 'movimientos_inventario',
+        'proveedores', 'recetas', 'roles', 'usuarios', 'ventas'
+      )
+    ORDER BY table_name;
+
+El resultado debe contener las 18 filas. Verifica también la revisión aplicada:
+
+    SELECT version_num FROM alembic_version;
 
 ## Crear roles y administrador
 
