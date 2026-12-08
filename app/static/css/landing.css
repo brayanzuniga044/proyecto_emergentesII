@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+.farmacorp-landing{--fc-navy:#0b2545;--fc-navy-2:#13315c;--fc-teal:#0e9aa7;--fc-teal-dark:#087f8c;--fc-gold:#f4b942;--fc-ink:#16263a;--fc-muted:#6b7a8c;--fc-bg:#f3f6fa;color:var(--fc-ink);font-family:Poppins,Inter,sans-serif}
+.landing-public-stage{display:block!important;min-height:0!important;overflow:visible!important;color:var(--fc-ink)!important;background:var(--fc-bg)!important}
+.landing-public-stage>.bg-slides,.landing-public-stage>.bg-overlay,.landing-public-stage>.public-top,.landing-public-stage>.public-foot{display:none!important}
+.landing-public-stage>.public-body{display:block!important;min-height:0;padding:0;color:var(--fc-ink)!important}
+.farmacorp-landing h1,.farmacorp-landing h2,.farmacorp-landing h3{font-family:'Playfair Display',Georgia,serif}
+.farmacorp-landing .public-nav{position:sticky;top:0;z-index:1030;padding:7px 0;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid #e5ebf1;box-shadow:0 5px 25px rgba(11,37,69,.05)}
+.farmacorp-brand{display:flex;align-items:center;gap:9px!important;padding:0!important;margin:0;color:var(--fc-navy)!important;text-decoration:none}
+.farmacorp-brand .farmacorp-logo{display:block;width:103px;height:69px;object-fit:contain}
+.farmacorp-brand>span{border-left:1px solid #dbe3eb;padding-left:11px;color:#66788b;font-size:11px;font-weight:500;line-height:1.4}
+.farmacorp-landing .navbar-nav{gap:4px}
+.farmacorp-landing .navbar-nav .nav-link{font-size:12px;font-weight:500;color:#526478;padding:10px 12px}
+.farmacorp-landing .navbar-nav .nav-link:hover{color:var(--fc-teal-dark)}
+.farmacorp-landing .btn{font-family:Poppins,sans-serif;font-weight:500}
+.farmacorp-landing .btn-primary{--bs-btn-bg:var(--fc-teal);--bs-btn-border-color:var(--fc-teal);--bs-btn-hover-bg:var(--fc-teal-dark);--bs-btn-hover-border-color:var(--fc-teal-dark);box-shadow:0 7px 18px rgba(14,154,167,.23)}
+.farmacorp-landing .btn-outline-primary{--bs-btn-color:var(--fc-teal-dark);--bs-btn-border-color:#91cfd2;--bs-btn-hover-bg:var(--fc-teal-dark);--bs-btn-hover-border-color:var(--fc-teal-dark)}
+.farmacorp-landing .hero{position:relative;isolation:isolate;overflow:hidden;padding:72px 0 78px;color:var(--fc-ink);background:linear-gradient(120deg,#f8fafb 0%,#eef5f6 100%)}
+.hero-glow{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(2px)}
+.hero-glow-one{width:490px;height:490px;right:-130px;top:-235px;background:radial-gradient(circle,rgba(44,202,205,.16),transparent 70%)}
+.hero-glow-two{width:480px;height:480px;left:39%;bottom:-390px;background:radial-gradient(circle,rgba(244,185,66,.12),transparent 70%)}
+.farmacorp-landing .hero .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--fc-teal-dark);font-size:11px;font-weight:600;letter-spacing:1.2px}
+.farmacorp-landing .hero h1{font-size:clamp(40px,4.8vw,64px);line-height:1.08;letter-spacing:-1.5px;font-weight:700;margin:19px 0;color:var(--fc-navy)}
+.farmacorp-landing .hero h1 span{color:var(--fc-teal-dark)}
+.farmacorp-landing .hero .lead{max-width:620px;color:#586a7d;font-size:15px;line-height:1.85}
+.farmacorp-landing .hero-proof{display:flex;flex-wrap:wrap;gap:18px;color:#526578;font-size:12px}
+.farmacorp-landing .hero-proof i{color:#168d77;margin-right:5px}
+.hero-image-frame{position:relative;height:clamp(300px,35vw,440px);margin:0;overflow:hidden;border:6px solid rgba(255,255,255,.94);border-radius:24px;background:#dce8ea;box-shadow:0 24px 60px rgba(11,37,69,.18)}
+.hero-image-frame>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;transition:transform .6s ease}
+.hero-image-frame:hover>img{transform:scale(1.025)}
+.hero-image-frame:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(7,25,45,.62));pointer-events:none}
+.hero-image-frame figcaption{position:absolute;z-index:1;right:18px;bottom:17px;left:18px;display:flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid rgba(255,255,255,.42);border-radius:13px;background:rgba(255,255,255,.92);color:var(--fc-navy);box-shadow:0 8px 24px rgba(11,37,69,.12);backdrop-filter:blur(8px)}
+.hero-image-frame figcaption>i{color:var(--fc-teal-dark);font-size:18px}
+.hero-image-frame figcaption strong,.hero-image-frame figcaption small{display:block}
+.hero-image-frame figcaption strong{font-size:12px}
+.hero-image-frame figcaption small{margin-top:2px;color:var(--fc-muted);font-size:10px}
+.farmacorp-landing .section-pad{padding:74px 0}
+.farmacorp-landing .section-heading{text-align:center;margin:0 auto 35px}
+.farmacorp-landing .section-heading .eyebrow,.farmacorp-landing .eyebrow{color:var(--fc-teal-dark)}
+.farmacorp-landing .section-heading h2,.farmacorp-landing #beneficios h2{margin:10px 0;font-size:clamp(27px,3.3vw,36px);font-weight:700;letter-spacing:-.4px;color:var(--fc-navy)}
+.farmacorp-landing .section-heading p{margin:0;color:var(--fc-muted);font-size:13px}
+.farmacorp-landing .feature-card{height:100%;padding:23px;border:1px solid #e8edf2;border-radius:15px;background:#fff;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.farmacorp-landing .feature-card:hover{transform:translateY(-4px);border-color:#c7e4e5;box-shadow:0 15px 35px rgba(11,37,69,.09)}
+.farmacorp-landing .feature-icon{width:43px;height:43px;display:grid;place-items:center;margin-bottom:17px;border-radius:13px;background:#e8f6f5;color:var(--fc-teal-dark);font-size:19px}
+.farmacorp-landing .feature-card h3{font-family:Poppins,sans-serif;font-size:14px;font-weight:600;color:var(--fc-navy);margin-bottom:7px}
+.farmacorp-landing .feature-card p{margin:0;color:var(--fc-muted);font-size:11px;line-height:1.7}
+.farmacorp-landing .about-section{background:#fff}
+.about-photo-wrap{position:relative;min-height:390px;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#0b2545,#0e9aa7);box-shadow:0 24px 55px rgba(11,37,69,.16)}
+.about-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about-photo-wrap:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(6,23,42,.68))}
+.photo-caption{position:absolute;z-index:1;left:20px;bottom:17px;color:white;font-size:11px;font-weight:500}
+.photo-caption i{color:#f5c65e;margin-right:5px}
+.about-title,.location-title{margin:11px 0 13px;color:var(--fc-navy);font-size:clamp(30px,3.5vw,40px);line-height:1.15;font-weight:700}
+.about-copy,.location-copy{color:var(--fc-muted);font-size:13px;line-height:1.9}
+.about-points{display:grid;gap:13px;margin:22px 0 5px}
+.about-points>div{display:flex;align-items:flex-start;gap:10px}
+.about-points>div>i{color:var(--fc-teal);margin-top:2px}
+.about-points strong,.about-points small{display:block}
+.about-points strong{color:var(--fc-navy);font-size:12px}
+.about-points small{margin-top:3px;color:var(--fc-muted);font-size:10px}
+.farmacorp-landing .modules-section{background:linear-gradient(135deg,#eef5f9,#e8f5f3)}
+.farmacorp-landing .module-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.farmacorp-landing .module-pills span{padding:12px 17px;border:1px solid #e4edf1;border-radius:40px;background:#fff;color:#526578;box-shadow:0 5px 20px rgba(11,37,69,.045);font-size:11px}
+.farmacorp-landing .module-pills i,.farmacorp-landing .benefits-grid i{color:var(--fc-teal);margin-right:6px}
+.farmacorp-landing .location-section{background:#f3f6fa}
+.location-info{display:flex;align-items:center;gap:12px;margin:22px 0 9px}
+.location-pin{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;color:#fff;background:linear-gradient(135deg,var(--fc-teal),var(--fc-teal-dark));box-shadow:0 6px 16px rgba(14,154,167,.2)}
+.location-info strong,.location-info small{display:block}
+.location-info strong{color:var(--fc-navy);font-size:12px}
+.location-info small{margin-top:3px;color:var(--fc-muted);font-size:10px}
+.map-link{color:var(--fc-teal-dark);font-size:11px;font-weight:600}
+.map-frame{height:345px;overflow:hidden;border:5px solid #fff;border-radius:18px;box-shadow:0 18px 42px rgba(11,37,69,.12)}
+.map-frame iframe{width:100%;height:100%;border:0}
+.farmacorp-landing #beneficios{background:#f7f9fb}
+.farmacorp-landing #beneficios .text-secondary{font-size:13px;line-height:1.8;color:var(--fc-muted)!important}
+.farmacorp-landing .benefits-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.farmacorp-landing .benefits-grid div{padding:15px 16px;border:1px solid #e8edf2;border-radius:12px;background:#fff;color:#526578;font-size:11px}
+.farmacorp-landing .contact-band{padding:55px 0;color:#fff;background:linear-gradient(120deg,#0b2545,#133d5e 62%,#087f8c)}
+.farmacorp-landing .contact-band h2{margin:10px 0;font-size:clamp(27px,3.3vw,36px);font-weight:700}
+.farmacorp-landing .contact-band p{font-size:12px;line-height:1.8}
+.farmacorp-landing .contact-band .form-control{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.96);border-radius:10px;font-size:12px}
+.farmacorp-landing .contact-band .form-label{font-size:11px}
+.farmacorp-landing .contact-band .btn-light{color:var(--fc-navy)}
+.farmacorp-landing .public-footer{padding:18px 0;background:#fff;color:#718094;font-size:10px}
+.farmacorp-landing .footer-farmacorp-logo{width:72px;height:48px;object-fit:contain}
+.farmacorp-landing .photo-credits{padding-top:13px;margin-top:13px;border-top:1px solid #e8edf2;color:#8995a3;font-size:9px;text-align:center}
+.farmacorp-landing .photo-credits a{color:#6d7c8d;text-decoration:underline;text-underline-offset:2px}
+.login-public-stage{overflow:visible!important}
+.login-public-stage>.public-top,.login-public-stage>.public-foot{display:none!important}
+.login-public-stage>.public-body{display:block!important;min-height:100vh;padding:0!important}
+.login-public-stage .bg-overlay{background:linear-gradient(135deg,rgba(7,25,45,.48),rgba(11,43,65,.25) 58%,rgba(8,127,140,.20))}
+.login-public-stage .login-page{min-height:100vh;width:100%}
+.login-public-stage .login-page{display:grid;place-items:center;padding:30px 18px}
+.login-card{width:min(100%,480px);padding:34px 42px 24px;border:1px solid rgba(255,255,255,.42);border-radius:24px;background:rgba(255,255,255,.10);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 30px 90px rgba(5,24,45,.34);animation:login-card-enter .55s cubic-bezier(.2,.8,.2,1) both}
+.login-card-logo{display:flex;justify-content:center;width:max-content;margin:0 auto 7px}
+.login-card-logo img{display:block;width:150px;height:100px;object-fit:contain}
+.login-heading{text-align:center;margin-bottom:25px}
+.login-kicker{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:30px;background:rgba(234,246,245,.94);color:#087f8c;font-size:10px;font-weight:700;letter-spacing:1.1px}
+.login-heading h1{margin:12px 0 5px;color:#fff;font-family:Poppins,Inter,sans-serif;font-size:32px;font-weight:700;letter-spacing:-.7px;text-shadow:0 2px 6px rgba(4,23,43,.55)}
+.login-heading p{margin:0;color:#fff;font-size:14px;font-weight:500;text-shadow:0 1px 5px rgba(4,23,43,.6)}
+.login-card .login-form{width:100%}
+.login-field{margin-bottom:15px}
+.login-field .form-label{margin-bottom:7px;color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 5px rgba(4,23,43,.7)}
+.login-card .input-icon>i{top:12px;left:13px;color:#74869a}
+.login-card .input-icon .form-control{height:48px;padding-left:42px;border:1px solid #dfe7ed;border-radius:11px;background:rgba(255,255,255,.88);color:#182b40;font-size:14px;transition:border-color .2s,box-shadow .2s,background .2s}
+.login-card .input-icon .form-control::placeholder{color:#8997a5;font-size:13px}
+.login-card .input-icon .form-control:focus{border-color:#0e9aa7;background:#fff;box-shadow:0 0 0 4px rgba(14,154,167,.12)}
+.login-card .toggle-password{top:4px;right:5px;color:#77889a}
+.login-options{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 19px}
+.login-options .form-check{margin:0;min-height:auto}
+.login-options .form-check-label{color:#fff;font-size:12px;text-shadow:0 1px 4px rgba(4,23,43,.65)}
+.login-options>span{max-width:205px;color:#fff;font-size:11px;line-height:1.5;text-align:right;text-shadow:0 1px 4px rgba(4,23,43,.7)}
+.login-submit{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;height:50px;border:0;border-radius:11px;color:#fff;background:linear-gradient(110deg,#0e9aa7,#087f8c);box-shadow:0 9px 22px rgba(8,127,140,.22);font-size:15px;font-weight:600;transition:transform .2s,box-shadow .2s,filter .2s}
+.login-submit:hover,.login-submit:focus-visible{color:#fff;filter:brightness(.96);transform:translateY(-1px);box-shadow:0 13px 26px rgba(8,127,140,.28)}
+.login-card-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:16px;margin-top:19px;border-top:1px solid rgba(255,255,255,.34);color:#fff;font-size:12px;text-shadow:0 1px 4px rgba(4,23,43,.65)}
+.login-card-footer i{margin-right:4px;color:#0e9aa7}
+.login-card-footer a{color:#087f8c;font-weight:600;text-decoration:none}
+.login-card-footer a:hover{text-decoration:underline}
+@keyframes login-card-enter{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:575.98px){.login-card{padding:25px 22px 18px;border-radius:20px}.login-card-logo img{width:132px;height:88px}.login-heading h1{font-size:29px}.login-options{align-items:flex-start}.login-options>span{max-width:155px}}
+@media(prefers-reduced-motion:reduce){.login-card{animation:none}}
+@media(max-width:991.98px){.farmacorp-landing .navbar-collapse{padding:12px 0 7px}.farmacorp-landing .navbar-nav .btn{margin:8px 0 0!important;align-self:flex-start}.farmacorp-landing .hero{padding:58px 0 64px}.hero-image-frame{height:clamp(300px,48vw,390px)}.about-photo-wrap{min-height:340px}}
+@media(max-width:575.98px){.farmacorp-brand .farmacorp-logo{width:82px;height:56px}.farmacorp-brand>span{font-size:9px;padding-left:8px}.farmacorp-landing .hero{padding:44px 0 52px}.farmacorp-landing .hero h1{font-size:clamp(37px,10vw,46px);letter-spacing:-1px}.farmacorp-landing .hero .lead{font-size:14px}.hero-image-frame{height:270px;border-width:4px;border-radius:19px}.hero-image-frame figcaption{right:11px;bottom:11px;left:11px;padding:10px 12px}.farmacorp-landing .section-pad{padding:55px 0}.farmacorp-landing .benefits-grid{grid-template-columns:1fr}.farmacorp-landing .hero-proof{gap:10px;font-size:11px}.farmacorp-landing .public-footer .container{justify-content:center!important;text-align:center}.about-photo-wrap{min-height:280px}.map-frame{height:275px}}
+@media(prefers-reduced-motion:reduce){.farmacorp-landing .feature-card{transition:none}.farmacorp-landing .feature-card:hover{transform:none}}

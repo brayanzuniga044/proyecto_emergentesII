@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b2545">
+  <title>{% block title %}Farmacorp La Paz, Bolivia{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    /* Farmacorp La Paz · estilos base del panel y páginas públicas */
+    :root{
+      --navy:#0b2545; --navy-2:#13315c; --teal:#0e9aa7; --teal-d:#087f8c;
+      --accent:#f4b942; --bg:#f3f6fa; --ink:#16263a; --muted:#6b7a8c;
+      --line:#e3e9f0; --radius:18px; --sidebar-w:278px;
+      --shadow:0 10px 30px rgba(11,37,69,.08);
+      --shadow-lg:0 20px 50px rgba(11,37,69,.16);
+      --img-1:url("{{ url_for('static', filename='img/la-paz-1.jpg') }}");
+      --img-2:url("{{ url_for('static', filename='img/la-paz-2.jpg') }}");
+      --img-3:url("{{ url_for('static', filename='img/la-paz-1.jpg') }}");
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;-webkit-font-smoothing:antialiased}
+    h1,h2,h3,.font-display{font-family:'Playfair Display',serif}
+    a{text-decoration:none}
+
+    /* ---------- Layout ---------- */
+    .app-shell{display:flex;min-height:100vh}
+    .sidebar{
+      width:var(--sidebar-w);flex:0 0 var(--sidebar-w);position:fixed;inset:0 auto 0 0;z-index:1040;
+      display:flex;flex-direction:column;padding:22px 16px 0;overflow-y:auto;color:#cfe0f1;
+      background:
+        linear-gradient(180deg,rgba(11,37,69,.97) 0%,rgba(11,37,69,.94) 55%,rgba(8,127,140,.88) 100%),
+        var(--img-1) center bottom/cover no-repeat, var(--navy);
+      transition:transform .35s cubic-bezier(.4,0,.2,1);
+      scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;
+    }
+    .sidebar::-webkit-scrollbar{width:6px}
+    .sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:6px}
+    .brand{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:26px;padding:6px 8px}
+    .brand:hover{color:#fff}
+    .brand-icon{
+      width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;color:#fff;
+      background:linear-gradient(135deg,var(--teal),#35c9d6);box-shadow:0 8px 20px rgba(14,154,167,.45);
+      animation:floaty 3.5s ease-in-out infinite;
+    }
+    .brand span:last-child{font-weight:700;font-size:1.15rem;line-height:1.1;letter-spacing:.3px}
+    .brand small{display:block;font-weight:400;font-size:.68rem;color:#9fc3dd;letter-spacing:.4px;margin-top:3px}
+    .brand-logo-card{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:4px 8px;box-shadow:0 5px 18px rgba(0,0,0,.12)}
+    .brand-logo{display:block;width:116px;height:76px;object-fit:contain}
+    .nav-label{font-size:.66rem;font-weight:600;letter-spacing:1.6px;color:#7fa6c4;margin:20px 10px 8px}
+    .side-link{
+      display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:3px;border-radius:12px;
+      color:#cfe0f1;font-size:.88rem;font-weight:400;position:relative;transition:all .25s ease;
+    }
+    .side-link i{font-size:1.05rem;transition:transform .25s ease}
+    .side-link:hover{background:rgba(255,255,255,.09);color:#fff;transform:translateX(4px)}
+    .side-link:hover i{transform:scale(1.15)}
+    .side-link.active{background:linear-gradient(90deg,var(--teal),rgba(14,154,167,.55));color:#fff;font-weight:500;box-shadow:0 6px 16px rgba(14,154,167,.35)}
+    .side-link.active::before{content:"";position:absolute;left:-16px;top:20%;height:60%;width:4px;border-radius:0 4px 4px 0;background:var(--accent)}
+    .sidebar-card{
+      margin:22px 4px 18px;padding:16px;border-radius:16px;color:#fff;font-size:.78rem;position:relative;overflow:hidden;
+      background:linear-gradient(rgba(11,37,69,.55),rgba(11,37,69,.8)),var(--img-3) center/cover;
+      border:1px solid rgba(255,255,255,.15);
+    }
+    .sidebar-card strong{display:block;font-size:.9rem;margin-bottom:2px}
+
+    .main-area{margin-left:var(--sidebar-w);flex:1;min-width:0;display:flex;flex-direction:column;min-height:100vh}
+    .topbar{
+      position:sticky;top:0;z-index:1020;display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:12px 28px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line);
+    }
+    .menu-toggle{display:none;border:0;background:var(--navy);color:#fff;width:42px;height:42px;border-radius:12px;font-size:1.3rem}
+    .top-title{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.85rem}
+    .user-chip{display:flex;align-items:center;gap:10px;font-size:.84rem;line-height:1.2}
+    .user-chip small{display:block;color:var(--muted);font-size:.72rem}
+    .avatar{
+      width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;
+      background:linear-gradient(135deg,var(--navy-2),var(--teal));box-shadow:0 4px 12px rgba(14,154,167,.35);
+    }
+    .user-chip form{margin:0}
+
+    /* Banner con foto de La Paz */
+    .city-banner{
+      position:relative;margin:24px 28px 0;border-radius:24px;overflow:hidden;color:#fff;min-height:190px;
+      display:flex;align-items:flex-end;box-shadow:var(--shadow-lg);isolation:isolate;
+      background:linear-gradient(120deg,var(--navy),var(--teal-d));
+    }
+    .city-banner::before{
+      content:"";position:absolute;inset:0;z-index:-2;background:var(--img-1) center 40%/cover no-repeat;
+      animation:kenburns 22s ease-in-out infinite alternate;
+    }
+    .city-banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(11,37,69,.88) 5%,rgba(11,37,69,.35) 60%,rgba(8,127,140,.25))}
+    .banner-inner{padding:28px 32px;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}
+    .banner-inner h1{font-size:clamp(1.4rem,2.6vw,2.2rem);margin:0 0 4px;font-weight:700}
+    .banner-inner p{margin:0;color:#d4e6f5;font-size:.9rem}
+    .banner-chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);padding:8px 16px;border-radius:50px;font-size:.8rem;display:inline-flex;align-items:center;gap:8px}
+
+    .page-content{padding:26px 28px 34px;flex:1;animation:fadeUp .6s ease both}
+    .footer{padding:18px 28px;text-align:center;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);background:#fff}
+    .footer i{color:var(--teal)}
+
+    /* ---------- Componentes ---------- */
+    .card{border:0;border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .3s ease,box-shadow .3s ease}
+    .card:hover{box-shadow:var(--shadow-lg)}
+    .card-header{background:transparent;border-bottom:1px solid var(--line);font-weight:600;padding:16px 20px}
+    .stat-card{padding:22px;position:relative;overflow:hidden}
+    .stat-card:hover{transform:translateY(-6px)}
+    .stat-card::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(14,154,167,.09)}
+    .btn{border-radius:12px;font-weight:500;transition:all .25s ease}
+    .btn-primary{background:linear-gradient(135deg,var(--teal),var(--teal-d));border:0;box-shadow:0 6px 16px rgba(14,154,167,.3)}
+    .btn-primary:hover,.btn-primary:focus{background:linear-gradient(135deg,var(--teal-d),var(--navy-2));transform:translateY(-2px);box-shadow:0 10px 22px rgba(14,154,167,.4)}
+    .form-control,.form-select{border-radius:12px;border:1px solid var(--line);padding:.6rem .9rem}
+    .form-control:focus,.form-select:focus{border-color:var(--teal);box-shadow:0 0 0 .22rem rgba(14,154,167,.18)}
+    .table-responsive{border-radius:var(--radius)}
+    .table{--bs-table-bg:transparent;margin:0}
+    .table thead th{background:#eef3f8;color:var(--navy);font-size:.76rem;text-transform:uppercase;letter-spacing:.8px;border:0;white-space:nowrap}
+    .table tbody tr{transition:background .2s ease}
+    .table tbody tr:hover{background:rgba(14,154,167,.06)}
+    .alert{border:0;border-radius:14px;box-shadow:var(--shadow);animation:slideIn .45s ease both}
+    .badge{border-radius:50px;font-weight:500}
+
+    /* ---------- Páginas públicas (login, etc.) ---------- */
+    .public-stage{position:relative;min-height:100vh;display:flex;flex-direction:column;overflow:hidden;color:#fff;background:var(--navy)}
+    .bg-slides{position:fixed;inset:0;z-index:0}
+    .bg-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:slideshow 24s infinite}
+    .bg-slide:nth-child(1){background-image:var(--img-1)}
+    .bg-slide:nth-child(2){background-image:var(--img-2);animation-delay:8s}
+    .bg-slide:nth-child(3){background-image:var(--img-3);animation-delay:16s}
+    .bg-overlay{position:fixed;inset:0;z-index:1;background:
+      radial-gradient(circle at 20% 20%,rgba(14,154,167,.35),transparent 55%),
+      linear-gradient(135deg,rgba(11,37,69,.92),rgba(11,37,69,.6) 55%,rgba(8,127,140,.55))}
+    .public-top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,48px)}
+    .public-top .brand{margin:0;padding:0}
+    .login-public-stage{overflow:visible}
+    .login-public-stage>.public-top,.login-public-stage>.public-foot{display:none}
+    .login-public-stage>.public-body{display:block;min-height:100vh;padding:0}
+    .login-brand{display:flex;align-items:center;gap:10px;color:#fff}
+    .login-brand>span:last-child{font-size:.8rem;font-weight:500;color:#d5e9f2}
+    .public-body{position:relative;z-index:3;flex:1;display:flex;align-items:center;justify-content:center;padding:20px;color:var(--ink)}
+    .public-body .card{animation:fadeUp .8s ease both;background:rgba(255,255,255,.94);backdrop-filter:blur(12px)}
+    .public-foot{position:relative;z-index:3;text-align:center;padding:16px;font-size:.78rem;color:#c7dcee}
+    .flash-wrap{z-index:1080}
+
+    /* ---------- Backdrop móvil ---------- */
+    .sidebar-backdrop{position:fixed;inset:0;background:rgba(7,20,38,.55);backdrop-filter:blur(3px);z-index:1035;opacity:0;visibility:hidden;transition:all .3s ease}
+    .sidebar-backdrop.show{opacity:1;visibility:visible}
+
+    /* ---------- Reveal on scroll ---------- */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.in{opacity:1;transform:none}
+
+    /* ---------- Animaciones ---------- */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    @keyframes slideIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12)}}
+    @keyframes slideshow{
+      0%{opacity:0;transform:scale(1)}
+      8%{opacity:1}
+      33%{opacity:1}
+      41%{opacity:0;transform:scale(1.12)}
+      100%{opacity:0;transform:scale(1.12)}
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:991.98px){
+      .sidebar{transform:translateX(-100%);width:min(300px,85vw)}
+      .sidebar.open{transform:none;box-shadow:var(--shadow-lg)}
+      .main-area{margin-left:0}
+      .menu-toggle{display:inline-grid;place-items:center}
+      .topbar{padding:10px 16px}
+      .city-banner{margin:16px 16px 0;min-height:160px;border-radius:20px}
+      .page-content{padding:20px 16px 28px}
+    }
+    @media (max-width:575.98px){
+      .user-chip span:nth-child(2){display:none}
+      .top-title .t-text{display:none}
+      .banner-inner{padding:20px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      .reveal{opacity:1;transform:none}
+      .bg-slide:first-child{opacity:1}
+    }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body>
+{% if current_user.is_authenticated %}
+<div class="app-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('main.dashboard') }}">
+      <span class="brand-logo-card"><img class="brand-logo" src="{{ url_for('static', filename='img/Logotipo Farmacorp Multicolor.png') }}" alt="Farmacorp"></span>
+      <span>La Paz · Bolivia</span>
+    </a>
+
+    <div class="nav-label">MENÚ PRINCIPAL</div>
+    {% set p = request.path %}
+    {% set h_dash = url_for('main.dashboard') %}
+    {% set h_sale = url_for('main.new_sale') %}
+    {% set h_buy = url_for('main.new_purchase') %}
+    <a class="side-link {{ 'active' if p == h_dash }}" href="{{ h_dash }}"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+    <a class="side-link {{ 'active' if p == h_sale }}" href="{{ h_sale }}"><i class="bi bi-cart-check"></i> Punto de venta</a>
+    <a class="side-link {{ 'active' if p == h_buy }}" href="{{ h_buy }}"><i class="bi bi-bag-plus"></i> Nueva compra</a>
+
+    <div class="nav-label">ADMINISTRACIÓN</div>
+    {% for entity,label,icon in [('usuarios','Usuarios','people'),('roles','Roles','shield-lock'),('empleados','Empleados','person-badge'),('medicamentos','Medicamentos','capsule'),('categorias','Categorías','tags'),('laboratorios','Laboratorios','building'),('inventario','Inventario','boxes'),('lotes','Lotes y vencimientos','calendar2-check'),('movimientos','Movimientos','arrow-left-right'),('ventas','Ventas','receipt'),('compras','Compras','bag'),('clientes','Clientes','person'),('proveedores','Proveedores','truck'),('recetas','Recetas','prescription2'),('detalle-compras','Detalle compras','list-ul'),('detalle-ventas','Detalle ventas','list-ul'),('detalle-recetas','Detalle recetas','list-ul'),('contactos','Mensajes de contacto','envelope')] %}
+      {% set href = url_for('main.list_entity', entity=entity) %}
+      <a class="side-link {{ 'active' if p.startswith(href) }}" href="{{ href }}"><i class="bi bi-{{ icon }}"></i> {{ label }}</a>
+    {% endfor %}
+    {% set h_rep = url_for('main.reports') %}
+    <a class="side-link {{ 'active' if p == h_rep }}" href="{{ h_rep }}"><i class="bi bi-bar-chart"></i> Reportes</a>
+
+    <div class="sidebar-card mt-auto">
+      <strong><i class="bi bi-geo-alt-fill"></i> La Paz, Bolivia</strong>
+      Sede de gobierno · 3.640 m s. n. m.
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="top-title">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú"><i class="bi bi-list"></i></button>
+        <span class="t-text">Sistema Integral de Gestión de Farmacia</span>
+      </div>
+      <div class="user-chip">
+        <span class="avatar">{{ current_user.nombre_usuario[:1]|upper }}</span>
+        <span><strong>{{ current_user.nombre_usuario }}</strong><small>{{ current_user.role_name }}</small></span>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-sm btn-outline-secondary ms-2" title="Cerrar sesión"><i class="bi bi-box-arrow-right"></i></button>
+        </form>
+      </div>
+    </header>
+
+    {% block page_header %}
+    <div class="city-banner reveal">
+      <div class="banner-inner">
+        <div>
+          <h1>Farmacorp de La Paz</h1>
+          <p>Bienvenido, {{ current_user.nombre_usuario }} · Gestión farmacéutica al ritmo de la ciudad</p>
+        </div>
+        <span class="banner-chip"><i class="bi bi-calendar3"></i><span id="liveDate"></span><i class="bi bi-clock ms-2"></i><span id="liveClock"></span></span>
+      </div>
+    </div>
+    {% endblock %}
+
+    <section class="page-content">
+      {% with messages=get_flashed_messages(with_categories=true) %}
+        {% for category,message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show auto-dismiss">{{ message }}<button class="btn-close" data-bs-dismiss="alert"></button></div>
+        {% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+
+    <footer class="footer"><i class="bi bi-capsule-pill"></i> Farmacorp La Paz · Tecnología y control para una gestión farmacéutica eficiente.</footer>
+  </main>
+</div>
+
+{% else %}
+<div class="public-stage {{ 'landing-public-stage' if request.endpoint == 'main.landing' else ('login-public-stage' if request.endpoint == 'auth.login' else '') }}">
+  <div class="bg-slides"><div class="bg-slide"></div><div class="bg-slide"></div><div class="bg-slide"></div></div>
+  <div class="bg-overlay"></div>
+
+  {% with messages=get_flashed_messages(with_categories=true) %}
+  <div class="container position-fixed top-0 start-50 translate-middle-x mt-3 flash-wrap">
+    {% for category,message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show auto-dismiss">{{ message }}<button class="btn-close" data-bs-dismiss="alert"></button></div>
+    {% endfor %}
+  </div>
+  {% endwith %}
+
+  <div class="public-top">
+    <a class="brand" href="/">
+      <span class="brand-logo-card"><img class="brand-logo" src="{{ url_for('static', filename='img/Logotipo Farmacorp Multicolor.png') }}" alt="Farmacorp"></span>
+      <span>La Paz · Bolivia</span>
+    </a>
+  </div>
+
+  <div class="public-body">
+    {% block public_content %}{% endblock %}
+  </div>
+
+  <div class="public-foot">© <span id="year"></span> Farmacorp La Paz · Salud con altura</div>
+</div>
+{% endif %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script>
+(function(){
+  // Menú móvil
+  var sb=document.getElementById('sidebar'), bd=document.getElementById('sidebarBackdrop'), tg=document.getElementById('menuToggle');
+  function toggle(open){ if(!sb) return; sb.classList.toggle('open',open); bd.classList.toggle('show',open); document.body.style.overflow=open?'hidden':''; }
+  if(tg){
+    tg.addEventListener('click',function(){ toggle(!sb.classList.contains('open')); });
+    bd.addEventListener('click',function(){ toggle(false); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') toggle(false); });
+    sb.querySelectorAll('.side-link').forEach(function(l){ l.addEventListener('click',function(){ toggle(false); }); });
+    window.addEventListener('resize',function(){ if(window.innerWidth>=992) toggle(false); });
+  }
+
+  // Fecha y hora (zona horaria de Bolivia)
+  var d=document.getElementById('liveDate'), c=document.getElementById('liveClock');
+  function tick(){
+    var now=new Date();
+    if(d) d.textContent=now.toLocaleDateString('es-BO',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'America/La_Paz'});
+    if(c) c.textContent=now.toLocaleTimeString('es-BO',{hour:'2-digit',minute:'2-digit',timeZone:'America/La_Paz'});
+  }
+  if(d||c){ tick(); setInterval(tick,30000); }
+  var y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
+
+  // Reveal al hacer scroll (cards, tablas, banner)
+  var targets=document.querySelectorAll('.reveal, .page-content .card, .page-content .stat-card, .page-content .table-responsive');
+  targets.forEach(function(el){ el.classList.add('reveal'); });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en,i){
+        if(en.isIntersecting){ setTimeout(function(){ en.target.classList.add('in'); }, i*70); io.unobserve(en.target); }
+      });
+    },{threshold:.08});
+    targets.forEach(function(el){ io.observe(el); });
+  } else { targets.forEach(function(el){ el.classList.add('in'); }); }
+
+  // Contadores animados: <span data-count="1250"></span>
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var end=parseFloat(el.dataset.count)||0, dec=(el.dataset.count.split('.')[1]||'').length, t0=null, dur=1200;
+    function step(ts){ if(!t0) t0=ts; var p=Math.min((ts-t0)/dur,1), e=1-Math.pow(1-p,3);
+      el.textContent=(end*e).toLocaleString('es-BO',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+      if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  });
+
+  // Cerrar alertas automáticamente
+  document.querySelectorAll('.auto-dismiss').forEach(function(a){
+    setTimeout(function(){ if(window.bootstrap){ bootstrap.Alert.getOrCreateInstance(a).close(); } }, 5500);
+  });
+})();
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

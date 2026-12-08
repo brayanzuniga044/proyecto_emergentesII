@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Farmacorp La Paz | Gestión farmacéutica{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+{% endblock %}
+{% block public_content %}
+<div class="farmacorp-landing">
+  <nav class="navbar navbar-expand-lg public-nav" aria-label="Navegación principal">
+    <div class="container">
+      <a class="brand farmacorp-brand" href="#inicio" aria-label="Farmacorp La Paz, inicio">
+        <img src="{{ url_for('static', filename='img/Logotipo Farmacorp Multicolor.png') }}" alt="Farmacorp" class="farmacorp-logo">
+        <span>La Paz · Bolivia</span>
+
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#landingNav" aria-controls="landingNav" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="landingNav">
+        <div class="navbar-nav ms-auto align-items-lg-center">
+          <a class="nav-link" href="#inicio">Inicio</a>
+          <a class="nav-link" href="#quienes-somos">Quiénes somos</a>
+          <a class="nav-link" href="#caracteristicas">Características</a>
+          <a class="nav-link" href="#modulos">Módulos</a>
+          <a class="nav-link" href="#ubicacion">Ubicación</a>
+          <a class="nav-link" href="#beneficios">Beneficios</a>
+          <a class="nav-link" href="#contacto">Contacto</a>
+          <a class="btn btn-primary rounded-pill px-4 ms-lg-3" href="{{ url_for('auth.login') }}">Iniciar sesión</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-glow hero-glow-one"></div><div class="hero-glow hero-glow-two"></div>
+      <div class="container position-relative">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="eyebrow hero-eyebrow"><i class="bi bi-geo-alt-fill"></i> FARMACORP · LA PAZ, BOLIVIA</span>
+            <h1>Gestión farmacéutica<br><span>más clara, cada día.</span></h1>
+            <p class="lead">Gestiona tu farmacia de manera inteligente, rápida y segura. Farmacorp reúne ventas, medicamentos, inventario, proveedores y reportes en una sola plataforma.</p>
+            <div class="d-flex gap-3 flex-wrap mt-4">
+              <a class="btn btn-primary btn-lg rounded-pill px-4" href="{{ url_for('auth.login') }}">Entrar al sistema <i class="bi bi-arrow-right ms-2"></i></a>
+              <a class="btn btn-outline-primary btn-lg rounded-pill px-4" href="#caracteristicas">Conocer Farmacorp</a>
+            </div>
+            <div class="hero-proof mt-4"><span><i class="bi bi-check-circle-fill"></i> Inventario centralizado</span><span><i class="bi bi-check-circle-fill"></i> Seguimiento de vencimientos</span></div>
+          </div>
+          <div class="col-lg-6">
+            <figure class="hero-image-frame">
+              <img src="{{ url_for('static', filename='img/la-paz-1.jpg') }}" alt="Vista panorámica de La Paz y el nevado Illimani">
+              <figcaption><i class="bi bi-geo-alt-fill"></i><span><strong>La Paz, Bolivia</strong><small>Farmacorp · gestión con contexto local</small></span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quienes-somos" class="section-pad about-section">
+      <div class="container"><div class="row align-items-center g-5">
+        <div class="col-lg-6"><div class="about-photo-wrap"><img class="about-photo" src="{{ url_for('static', filename='img/la-paz-2.jpg') }}" alt="Vista de La Paz desde un teleférico"><span class="photo-caption"><i class="bi bi-geo-alt-fill"></i> La Paz, Bolivia</span></div></div>
+        <div class="col-lg-6"><span class="eyebrow">QUIÉNES SOMOS</span><h2 class="about-title">Tecnología cercana a la realidad de tu farmacia.</h2><p class="about-copy">Farmacorp reúne herramientas para que la operación diaria sea más ordenada: existencias, lotes, fechas de vencimiento, compras y ventas en un mismo sistema.</p><div class="about-points"><div><i class="bi bi-check-circle-fill"></i><span><strong>Información conectada</strong><small>Datos organizados para cada operación.</small></span></div><div><i class="bi bi-check-circle-fill"></i><span><strong>Control de principio a fin</strong><small>Seguimiento de productos y movimientos.</small></span></div><div><i class="bi bi-check-circle-fill"></i><span><strong>Diseñada para La Paz</strong><small>Gestión farmacéutica con contexto local.</small></span></div></div><a class="btn btn-primary rounded-pill px-4 mt-3" href="{{ url_for('auth.login') }}">Conoce la plataforma <i class="bi bi-arrow-right ms-1"></i></a></div>
+      </div></div>
+    </section>
+
+    <section id="caracteristicas" class="section-pad bg-white">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">HERRAMIENTAS INTEGRADAS</span><h2>Todo lo que tu farmacia necesita</h2><p>Procesos conectados para administrar cada operación con confianza.</p></div>
+        <div class="row g-3">
+          {% for icon,title,desc in [('boxes','Control de inventario','Existencias y movimientos organizados.'),('capsule','Gestión de medicamentos','Catálogo, precios y stock en un solo lugar.'),('cart-check','Registro de ventas','Atención ágil con control de lotes FEFO.'),('bag-plus','Gestión de compras','Entradas registradas y trazables.'),('calendar2-check','Control de vencimientos','Alertas para lotes próximos a vencer.'),('bar-chart-line','Reportes estadísticos','Consulta ventas e inventario por periodo.')] %}
+          <div class="col-md-6 col-lg-4"><article class="feature-card"><span class="feature-icon"><i class="bi bi-{{ icon }}"></i></span><h3>{{ title }}</h3><p>{{ desc }}</p></article></div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section id="modulos" class="section-pad modules-section">
+      <div class="container"><div class="section-heading"><span class="eyebrow">MÓDULOS</span><h2>Una vista completa de la operación</h2><p>Información esencial, organizada en un solo lugar.</p></div>
+        <div class="module-pills">{% for name in ['Dashboard','Ventas y clientes','Medicamentos','Compras y proveedores','Lotes e inventario','Recetas médicas','Reportes'] %}<span><i class="bi bi-check2-circle"></i> {{ name }}</span>{% endfor %}</div>
+      </div>
+    </section>
+
+    <section id="ubicacion" class="section-pad location-section">
+      <div class="container"><div class="row align-items-center g-5"><div class="col-lg-5"><span class="eyebrow">DÓNDE ESTAMOS</span><h2 class="location-title">La Paz, Bolivia</h2><p class="location-copy">Farmacorp está pensado para acompañar la gestión farmacéutica en nuestra ciudad, conectando las tareas diarias desde un solo lugar.</p><div class="location-info"><span class="location-pin"><i class="bi bi-geo-alt-fill"></i></span><span><strong>La Paz · Bolivia</strong><small>Ubicación de referencia en el centro de la ciudad</small></span></div><a class="map-link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=-16.5000&amp;mlon=-68.1500#map=13/-16.5000/-68.1500">Abrir mapa <i class="bi bi-arrow-up-right"></i></a></div><div class="col-lg-7"><div class="map-frame"><iframe title="Mapa de referencia de La Paz, Bolivia" src="https://www.openstreetmap.org/export/embed.html?bbox=-68.20%2C-16.55%2C-68.10%2C-16.45&amp;layer=mapnik&amp;marker=-16.50%2C-68.15" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></div></div>
+    </section>
+
+    <section id="beneficios" class="section-pad">
+      <div class="container"><div class="row align-items-center g-5"><div class="col-lg-5"><span class="eyebrow">BENEFICIOS</span><h2 class="mt-2">Más claridad para tomar decisiones</h2><p class="text-secondary">Información consistente para atender mejor y mantener el control operativo.</p></div>
+        <div class="col-lg-7"><div class="benefits-grid">{% for x in ['Mayor control administrativo','Reducción de errores operativos','Información centralizada','Seguimiento de existencias','Control de vencimientos'] %}<div><i class="bi bi-check-circle-fill"></i>{{ x }}</div>{% endfor %}</div></div></div>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact-band">
+      <div class="container"><div class="row g-5 align-items-center"><div class="col-lg-5"><span class="eyebrow text-white-50">CONTACTO</span><h2>Tu farmacia, mejor organizada.</h2><p class="mb-0 text-white-50">Escríbenos y el equipo Farmacorp se pondrá en contacto contigo.</p><a class="btn btn-light rounded-pill px-4 mt-4" href="{{ url_for('auth.login') }}">Acceder al sistema</a></div>
+        <div class="col-lg-6 ms-auto"><form method="post" class="contact-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="row g-3"><div class="col-md-6"><label class="form-label text-white" for="contact-name">Nombre</label><input id="contact-name" class="form-control" name="nombre" maxlength="120" required></div><div class="col-md-6"><label class="form-label text-white" for="contact-email">Correo electrónico</label><input id="contact-email" class="form-control" type="email" name="correo" maxlength="160" required></div><div class="col-12"><label class="form-label text-white" for="contact-message">Mensaje</label><textarea id="contact-message" class="form-control" name="mensaje" rows="3" maxlength="4000" required></textarea></div><div class="col-12"><button class="btn btn-primary rounded-pill px-4" type="submit">Enviar mensaje <i class="bi bi-send ms-1"></i></button></div></div></form></div>
+      </div></div>
+    </section>
+  </main>
+
+  <footer class="public-footer"><div class="container"><div class="footer-main d-flex justify-content-between align-items-center flex-wrap gap-3"><img src="{{ url_for('static', filename='img/Logotipo Farmacorp Multicolor.png') }}" alt="Farmacorp" class="footer-farmacorp-logo"><span>Farmacorp · Sistema Integral de Gestión y Administración de Farmacia</span><span>© 2026 · La Paz, Bolivia</span></div><div class="photo-credits">Fotografías: <a href="https://commons.wikimedia.org/wiki/File:La_Paz_Skyline.jpg" target="_blank" rel="noopener">La Paz e Illimani — EEJCC</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:View_of_La_Paz,_Bolivia_from_a_cable_car.jpg" target="_blank" rel="noopener">Vista desde teleférico — Adamboluu</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</div></div></footer>
+</div>
+{% endblock %}
