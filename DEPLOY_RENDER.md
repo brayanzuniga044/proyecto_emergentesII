@@ -85,3 +85,11 @@ No ejecutes create-admin antes de init-db. No pongas la contraseña en la línea
 - En los logs de Render confirma que la app conecta a PostgreSQL.
 
 Si una migración falla, detente y revisa el log y DATABASE_URL. No ejecutes downgrade ni cambies la base hasta entender el error.
+
+## Error ModuleNotFoundError: No module named 'your_application'
+
+La cadena your_application no existe en este repositorio y es solo un nombre de ejemplo. run.py exporta el objeto Flask app; el comando correcto de SIGFAR es:
+
+    gunicorn run:app --bind 0.0.0.0:$PORT
+
+render.yaml y Procfile ya contienen ese comando. Si Render sigue mostrando el error, corrige el Start Command guardado en el servicio: abre Settings, sección Build & Deploy, cambia Start Command por el comando anterior y guarda. Después ejecuta Manual Deploy → Deploy latest commit. Un servicio creado directamente desde el Dashboard puede conservar un comando configurado allí; editar render.yaml en GitHub no actualiza por sí solo un servicio que no esté gestionado por un Blueprint. Si el servicio sí usa un Blueprint, sincroniza el Blueprint con la rama main.
