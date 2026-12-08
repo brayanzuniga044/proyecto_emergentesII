@@ -22,13 +22,12 @@ def create_app(test_config=None):
 
     @app.cli.command("init-db")
     def init_db():
-        """Create the schema and standard roles."""
-        db.create_all()
+        """Seed standard roles in the schema created by Alembic."""
         for role in ("Administrador", "Farmacéutico", "Contador", "Vendedor", "Almacenero"):
             if not models.Rol.query.filter_by(nombre=role).first():
                 db.session.add(models.Rol(nombre=role, descripcion=f"Rol {role}", estado=True))
         db.session.commit()
-        click.echo("Esquema creado y roles inicializados.")
+        click.echo("Roles estándar inicializados.")
 
     @app.cli.command("create-admin")
     @click.option("--email", default=None, help="Correo del administrador")

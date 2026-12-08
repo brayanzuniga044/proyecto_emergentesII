@@ -1,49 +1,87 @@
-# Preparar SIGFAR en Render
+# SIGFAR en Render con PostgreSQL nuevo
 
-SIGFAR ya incluye un application factory Flask (`app.create_app`), Flask-Migrate y las carpetas convencionales `app/templates` y `app/static`. La configuración de Render conserva esas rutas y usa Gunicorn para servir `run:app`.
+Esta guía es para iniciar una base PostgreSQL vacía. No copia datos de farmacop_db y no requiere MySQL ni XAMPP. Las migraciones se aplicarán únicamente a la base PostgreSQL nueva que selecciones.
 
-## Antes de publicar
+## Configuración incluida
 
-1. Confirma que el proyecto esté en el repositorio GitHub correcto y que `.env`, respaldos y volcados SQL no estén versionados. Este entorno de trabajo no contiene la carpeta `.git`, así que los cambios preparados aquí todavía no se pueden enviar al remoto.
-2. Si la instalación actual contiene datos en MySQL/XAMPP, genera y verifica un respaldo completo antes de migrar. No apuntes una base con datos a `flask db upgrade` hasta confirmar que es la base correcta y que existe un respaldo restaurable.
-3. SIGFAR usa modelos con nombres y tipos que deben cotejarse con el esquema MySQL real. El proyecto incluye migraciones para una instalación nueva, pero no una conversión automática de datos MySQL a PostgreSQL. No ejecutes una importación a ciegas. Primero compara tablas, columnas, conteos y claves; haz un ensayo de importación en una base PostgreSQL vacía y conserva la base MySQL original.
+- config.py lee DATABASE_URL. En Render exige una URL PostgreSQL con psycopg; no cae a localhost ni a MySQL si falta.
+- requirements.txt incluye psycopg[binary] y Gunicorn; no incluye un driver MySQL.
+- Si DATABASE_URL no existe en desarrollo local, Flask usa SQLite en instance/sigfar-dev.sqlite.
+- runtime.txt fija Python 3.12.8.
+- Procfile y render.yaml inician run:app con Gunicorn en 0.0.0.0:$PORT.
+- SECRET_KEY debe estar presente en producción. render.yaml pide a Render generarla.
+- Alembic crea el esquema. init-db solo inserta los roles iniciales; no crea tablas.
 
-## Base de datos recomendada
+## Crear los servicios
 
-Para una instalación de prueba, Render Postgres gratis funciona con `DATABASE_URL`, pero Render indica que vence a los 30 días; tras otros 14 días de gracia, elimina la base y sus datos. No uses ese plan para datos reales de farmacia. Para uso persistente, crea Postgres con almacenamiento persistente y respaldos, ya sea administrado por Render en un plan pagado o en otro proveedor confiable. Los servicios deben conectarse usando la URL interna si están en la misma región.
+1. En Render crea una base PostgreSQL nueva y vacía. Elige la región que usarás para la aplicación.
+2. Crea el Web Service desde el Blueprint del repositorio brayanzuniga044/proyecto_emergentesII y confirma el render.yaml. Si Render solicita DATABASE_URL, coloca la URL de la base nueva. No la guardes en GitHub.
+3. Configura APP_ENV como production. SECRET_KEY debe ser un valor secreto generado por Render; PORT lo proporciona Render.
+4. Conserva los comandos del Blueprint:
+   - Build: pip install -r requirements.txt
+   - Start: gunicorn run:app --bind 0.0.0.0:$PORT
+5. Para una conexión entre servicios Render de la misma región, usa la URL interna de PostgreSQL. La configuración convierte las URLs postgres:// y postgresql:// a postgresql+psycopg://.
 
-La aplicación acepta las URLs `postgres://` y `postgresql://` de Render y las convierte al driver `psycopg` instalado por `requirements.txt`. También conserva soporte local MySQL mediante las variables `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` y `DB_NAME`.
+Render PostgreSQL gratis tiene 1 GB y vence 30 días después de crearse; luego hay 14 días para actualizar antes de que Render elimine la base y sus datos. Úsalo solo para una prueba temporal. Para datos reales o persistentes, elige PostgreSQL pagado o un proveedor externo con respaldo. Un Web Service gratuito se suspende tras 15 minutos sin tráfico y no tiene Shell; por eso la migración de abajo se ejecuta desde tu computadora usando la URL externa de PostgreSQL. La URL externa exige TLS; conserva el parámetro sslmode=require si Render lo incluye.
 
-## Conectar GitHub y crear el servicio
+## Aplicar migraciones en la base nueva
 
-1. Sube los cambios revisados a tu repositorio GitHub y abre Render.
-2. Selecciona **New → Blueprint** y conecta el repositorio `brayanzuniga044/proyecto_emergentesII`. Render leerá `render.yaml` y preparará el servicio web `sigfar`.
-3. Crea o selecciona una base PostgreSQL persistente. No selecciones el Postgres gratuito para registros reales.
-4. En el servicio `sigfar`, agrega `DATABASE_URL` con la URL de conexión de la base (idealmente la URL interna de Render). Configura `APP_ENV=production`; `SECRET_KEY` se genera en el Blueprint. No pongas credenciales en el repositorio.
-5. Usa estos comandos si Render los solicita:
-   - Build: `pip install -r requirements.txt`
-   - Start: `gunicorn run:app --bind 0.0.0.0:$PORT`
-6. Antes de iniciar la aplicación, aplica las migraciones a la base vacía con `flask --app run.py db upgrade`. En el Shell del servicio puede ejecutarse `flask --app run.py init-db` una vez para cargar los roles estándar; este comando no borra tablas ni registros.
-7. Crea el administrador con `flask --app run.py create-admin --email tu-correo@dominio.com`. El comando solicita la contraseña sin mostrarla. No existe una contraseña administrativa predeterminada.
+Primero confirma en el panel que DATABASE_URL corresponde a la base PostgreSQL recién creada y vacía. No ejecutes este comando con una URL de otra base.
 
-El plan gratuito de la aplicación puede suspenderse cuando no recibe tráfico y no conserva archivos locales. Los datos de SIGFAR deben residir en PostgreSQL, no en SQLite ni en archivos de la instancia web.
+### Si el Web Service tiene plan de pago y ofrece Shell
 
-## Variables de entorno
+Abre la página Shell del Web Service y ejecuta:
 
-- `APP_ENV`: `production`.
-- `SECRET_KEY`: cadena secreta única; Render la genera desde `render.yaml`.
-- `DATABASE_URL`: URL PostgreSQL proporcionada por la base.
-- `PORT`: la define Render; Gunicorn la utiliza en el comando de inicio.
+    flask --app run.py db upgrade
+    flask --app run.py db current
 
-No configures `DB_HOST=localhost` en producción. No copies el `.env` local a GitHub.
+La revisión actual debe ser 9a8a37b89d58. La primera migración crea el esquema operativo y la segunda agrega contactos. En conjunto crean 18 tablas. No ejecutes db downgrade.
 
-## Verificación después del despliegue
+### Si el Web Service usa el plan gratuito
 
-- Abre la URL `https://<servicio>.onrender.com/` y confirma que carga la página pública.
-- Revisa en las herramientas del navegador que `/static/css/landing.css`, `/static/css/sigfar.css`, `/static/js/app.js` y las imágenes respondan correctamente.
-- Entra a `/auth/login`, inicia sesión con el administrador creado y comprueba el panel, los módulos y reportes.
-- Revisa los logs de Render si una ruta devuelve error. Confirma también que los datos de prueba aparezcan y que los conteos coincidan con el respaldo validado antes de aceptar la migración.
+El plan gratuito no ofrece Shell. Desde PowerShell en tu computadora, con el repositorio local actualizado:
 
-## Respaldo y migración de MySQL
+1. Instala requisitos y activa el entorno virtual:
 
-El cambio del driver no copia registros entre motores. Antes de pasar de MySQL a PostgreSQL, exporta un respaldo de MySQL y guarda otra copia fuera del equipo; restaura ese respaldo en una instancia temporal y valida su contenido. Para la conversión usa una herramienta de migración MySQL→PostgreSQL o exportación/importación revisada, con todas las tablas y relaciones. Revisa especialmente tipos booleanos, fechas, decimales, valores de claves primarias y secuencias. Verifica conteos por tabla, claves foráneas, usuarios y hashes de contraseña antes de cambiar el tráfico. Mantén MySQL sin cambios hasta completar esa verificación.
+    .venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+
+2. Pega la URL externa en el prompt seguro de PowerShell. No la pongas en el comando, en un archivo del repositorio ni en el chat:
+
+    $secureUrl = Read-Host "URL externa de PostgreSQL de Render" -AsSecureString
+    $urlPointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureUrl)
+    try {
+        $env:DATABASE_URL = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($urlPointer)
+        $env:APP_ENV = "development"
+        flask --app run.py db upgrade
+        if ($LASTEXITCODE -ne 0) { throw "Falló flask db upgrade; revisa el log antes de reintentar." }
+        flask --app run.py db current
+        if ($LASTEXITCODE -ne 0) { throw "No se pudo comprobar la revisión Alembic." }
+        flask --app run.py init-db
+        if ($LASTEXITCODE -ne 0) { throw "No se pudieron insertar los roles." }
+        flask --app run.py create-admin --email tu-correo@dominio.com
+        if ($LASTEXITCODE -ne 0) { throw "No se pudo crear el administrador." }
+    }
+    finally {
+        Remove-Item Env:DATABASE_URL -ErrorAction SilentlyContinue
+        Remove-Item Env:APP_ENV -ErrorAction SilentlyContinue
+        [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($urlPointer)
+    }
+
+La entrada de contraseña de create-admin es oculta y no se incluye en el comando. En este flujo APP_ENV=development solo evita exigir la SECRET_KEY de producción para el proceso CLI local; DATABASE_URL sigue apuntando a PostgreSQL. No cambies la variable APP_ENV configurada en Render.
+
+## Crear roles y administrador
+
+Después de db upgrade, init-db inserta los roles estándar de SIGFAR y es idempotente: si ya existen, no los duplica. Luego create-admin solicita dos veces una contraseña, la oculta mientras la escribes y guarda su hash. No hay usuario ni contraseña predeterminados.
+
+No ejecutes create-admin antes de init-db. No pongas la contraseña en la línea de comandos. El administrador se crea solo en la PostgreSQL a la que apunte DATABASE_URL.
+
+## Verificación
+
+- flask --app run.py db current debe mostrar 9a8a37b89d58.
+- Abre la URL onrender.com y comprueba la página pública y los recursos estáticos.
+- Entra a /auth/login con el correo y la contraseña que acabas de crear.
+- Comprueba el panel, catálogo, operaciones y reportes.
+- En los logs de Render confirma que la app conecta a PostgreSQL.
+
+Si una migración falla, detente y revisa el log y DATABASE_URL. No ejecutes downgrade ni cambies la base hasta entender el error.

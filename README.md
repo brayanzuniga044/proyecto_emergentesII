@@ -1,41 +1,55 @@
-# Farmacorp La Paz
+# SIGFAR – Sistema de Gestión Farmacéutica
 
-Sistema Integral de Gestión y Administración de Farmacia para Farmacorp La Paz. Aplicación web monolítica para administrar catálogo, clientes, proveedores, compras, lotes, ventas, inventario, recetas y reportes, con interfaz en español y moneda boliviana.
+Aplicación Flask para gestionar usuarios, roles, medicamentos, compras, lotes, ventas, inventario, recetas, clientes, proveedores y reportes.
 
-## Tecnologías
+## Tecnologías y base de datos
 
-Python 3.10+, Flask, Flask-SQLAlchemy, Flask-Migrate, Flask-Login, Flask-WTF/CSRF, SQLAlchemy, MySQL 8 y PyMySQL. La interfaz utiliza Bootstrap 5, Bootstrap Icons, Chart.js y CSS adaptable.
+Python, Flask, Flask-SQLAlchemy, Flask-Migrate/Alembic, Flask-Login, Flask-WTF, SQLAlchemy y PostgreSQL en producción. El desarrollo local usa SQLite si DATABASE_URL no está configurada. El proyecto no requiere MySQL ni XAMPP.
 
-## Instalación en Windows/XAMPP
+## Ejecución local en Windows
 
-Para mover el proyecto a otra computadora, exportar/importar la base y seguir el proceso paso a paso, consulta [MANUAL_INSTALACION_WINDOWS.md](MANUAL_INSTALACION_WINDOWS.md).
+1. Instala Python 3.12.
+2. Desde la raíz del repositorio crea y activa un entorno virtual:
 
-1. Instala Python 3.10 o superior y MySQL 8 (el MySQL incluido con XAMPP también funciona si su versión es compatible).
-2. Crea la base de datos con `CREATE DATABASE farmacorp_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`.
-3. En PowerShell, desde la raíz: `py -m venv .venv`, luego `.venv\Scripts\Activate.ps1`.
-4. Instala requisitos: `pip install -r requirements.txt`.
-5. Copia `.env.example` a `.env` y configura host, puerto, usuario, contraseña, clave secreta y nombre de base. No subas `.env` al repositorio.
-6. Crea las tablas aplicando las migraciones incluidas: `flask --app run.py db upgrade`.
-7. Carga los cuatro roles iniciales: `flask --app run.py init-db`.
-8. Crea administrador con `flask --app run.py create-admin --email admin@tu-dominio.local`; la contraseña se solicita sin mostrarla.
-9. Inicia con `flask --app run.py run --debug` y abre `http://127.0.0.1:5000`.
+    py -m venv .venv
+    .venv\Scripts\Activate.ps1
 
-También se admite `DATABASE_URL=mysql+pymysql://usuario:clave@localhost:3306/farmacorp_db?charset=utf8mb4`.
+3. Instala las dependencias:
+
+    pip install -r requirements.txt
+
+4. Copia .env.example a .env y configura una SECRET_KEY local distinta. No subas .env a GitHub.
+5. Crea el esquema local y los roles:
+
+    flask --app run.py db upgrade
+    flask --app run.py init-db
+
+6. Crea el primer administrador. La contraseña se solicita de forma oculta:
+
+    flask --app run.py create-admin --email admin@tu-dominio.local
+
+7. Inicia la aplicación:
+
+    flask --app run.py run --debug
+
+Abre http://127.0.0.1:5000. La base SQLite local queda en instance/sigfar-dev.sqlite y está excluida de Git.
+
+## Despliegue en Render
+
+Consulta [DEPLOY_RENDER.md](DEPLOY_RENDER.md) para crear una base PostgreSQL nueva, configurar las variables de entorno, aplicar Alembic y crear el primer administrador. No ejecutes esas instrucciones contra otra base.
 
 ## Cuenta administrativa
 
-No se incluye una contraseña predeterminada ni se almacena en texto plano. El comando `create-admin` aplica un hash seguro y evita duplicar el correo. Roles iniciales: Administrador, Farmacéutico, Vendedor y Almacenero.
+No se crea una contraseña predeterminada. El comando create-admin usa Werkzeug para guardar un hash de contraseña, evita duplicar el correo y requiere que init-db haya creado primero los roles.
 
-## Módulos y datos
+## Esquema
 
-El esquema incluye las 17 tablas principales solicitadas y una tabla adicional para mensajes del formulario de contacto. Las pantallas administrativas comparten CRUD, búsqueda y validaciones por restricciones de base de datos. Las compras confirman una línea de producto con lote, detalle, movimiento de entrada e incremento de inventario en una transacción. Las ventas descuentan stock de lotes no vencidos por FEFO, guardan el detalle por lote y el movimiento de salida en una transacción; generan comprobante imprimible y rechazan cantidades superiores al stock. Dashboard y reportes leen los datos almacenados. La gestión de usuarios, roles y empleados está incluida. El nombre visible y el de la base de datos son Farmacorp.
+Las migraciones Alembic crean 18 tablas: las 17 tablas operativas y contactos. Para un esquema vacío, ejecuta flask --app run.py db upgrade. Después ejecuta flask --app run.py init-db para insertar los roles estándar.
 
-El acceso de escritura a los catálogos administrativos está limitado al Administrador. Farmacéutico y Vendedor pueden registrar ventas; Almacenero puede registrar compras. Todos los usuarios autenticados consultan módulos y reportes.
+## Pruebas
 
-## Migraciones y pruebas
-
-`Flask-Migrate` está integrado. Al cambiar modelos, usa `flask --app run.py db migrate -m "descripción"` y revisa la migración antes de `flask --app run.py db upgrade`. `pytest` ejecuta pruebas de landing, autenticación, sesión y cierre de sesión en SQLite aislado.
+Las pruebas de tests/ usan SQLite aislado y no se conectan a la base local ni a Render. Ejecuta pytest desde el entorno virtual.
 
 ## Estructura
 
-`app/__init__.py` configura el application factory; `app/models.py` contiene el modelo relacional; `app/auth.py` implementa sesiones; `app/routes.py` contiene los blueprints de operaciones, CRUD, dashboard y reportes; `app/templates/` y `app/static/` contienen la interfaz. `config.py`, `.env.example`, `run.py` y `tests/` completan el proyecto.
+app/__init__.py crea la aplicación; app/models.py define el modelo relacional; app/auth.py gestiona las sesiones; app/routes.py contiene las rutas; app/templates/ y app/static/ guardan la interfaz. config.py, migrations/, render.yaml y DEPLOY_RENDER.md contienen configuración y migraciones.

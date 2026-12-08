@@ -1,31 +1,27 @@
 import os
-from urllib.parse import quote_plus
 from dotenv import load_dotenv
 
 load_dotenv()
 
+IS_PRODUCTION = os.getenv("APP_ENV", "development").lower() == "production" or bool(os.getenv("RENDER"))
 
 def _database_url():
     url = os.getenv("DATABASE_URL")
     if not url:
-        return "mysql+pymysql://{user}:{password}@{host}:{port}/{database}?charset=utf8mb4".format(
-            user=quote_plus(os.getenv("DB_USER", "root")),
-            password=quote_plus(os.getenv("DB_PASSWORD", "")),
-            host=os.getenv("DB_HOST", "localhost"),
-            port=os.getenv("DB_PORT", "3306"),
-            database=os.getenv("DB_NAME", "farmacorp_db"),
-        )
+        if IS_PRODUCTION:
+            raise RuntimeError("DATABASE_URL debe apuntar a una base PostgreSQL en producción.")
+        return "sqlite:///sigfar-dev.sqlite"
 
-    # Render supplies PostgreSQL URLs using postgres://; SQLAlchemy 2 expects
-    # the explicit postgresql:// scheme.
+    # Render may provide postgres://; SQLAlchemy 2 uses the psycopg dialect.
     if url.startswith("postgres://"):
         return "postgresql+psycopg://" + url[len("postgres://"):]
     if url.startswith("postgresql://"):
         return "postgresql+psycopg://" + url[len("postgresql://"):]
+    if IS_PRODUCTION and not url.startswith("postgresql+psycopg://"):
+        raise RuntimeError("DATABASE_URL de producción debe usar PostgreSQL con psycopg.")
     return url
 
 
-IS_PRODUCTION = os.getenv("APP_ENV", "development").lower() == "production" or bool(os.getenv("RENDER"))
 SECRET_KEY = os.getenv("SECRET_KEY")
 if IS_PRODUCTION and not SECRET_KEY:
     raise RuntimeError("SECRET_KEY debe estar configurada en producción.")
